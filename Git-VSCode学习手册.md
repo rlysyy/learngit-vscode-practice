@@ -127,7 +127,8 @@ git fetch
 | 查看提交历史 | Git Graph 或 GitLens | `git log --oneline --graph --all` |
 | 新建分支 | 左下角分支名，Create new branch | `git switch -c 分支名` |
 | 切换分支 | 左下角分支名，选择目标分支 | `git switch 分支名` |
-| 合并分支 | Git Graph 右键分支 Merge | `git merge 分支名` |
+| 合并分支 | Source Control 更多菜单 -> Branch -> Merge Branch... | `git merge 分支名` |
+| 删除已合并分支 | 命令面板搜索 `Git: Delete Branch` | `git branch -d 分支名` |
 | 拉取远程更新 | Source Control 菜单 Pull | `git pull` |
 | 推送到远程 | Source Control 菜单 Push | `git push` |
 | 克隆仓库 | Command Palette: Git Clone | `git clone 仓库地址` |
@@ -345,15 +346,55 @@ git switch master
 git switch main
 ```
 
+### 删除已合并分支
+
+删除分支前，不能停留在要删除的分支上。
+
+例如要删除：
+
+```text
+feature/git-practice
+```
+
+先切回：
+
+```text
+master
+```
+
+#### 用 VS Code 操作
+
+1. 点击左下角当前分支名。
+2. 选择 `master`，确保当前分支已经切回主分支。
+3. 按 `Ctrl + Shift + P` 打开命令面板。
+4. 搜索 `Git: Delete Branch`。
+5. 选择要删除的分支，例如 `feature/git-practice`。
+
+#### 对应命令
+
+```powershell
+git switch master
+git branch -d feature/git-practice
+```
+
+说明：
+
+- `-d` 表示安全删除，只能删除已经合并过的分支。
+- 如果分支还没有合并，Git 会阻止删除，避免误删工作。
+- 不建议初学时使用 `git branch -D 分支名`，因为它会强制删除。
+
 ## 第 6 课：合并分支
 
 假设你在 `feature/notes` 完成开发，要合并回 `master`。
 
-VS Code / Git Graph：
+VS Code：
 
 1. 切换到 `master`。
-2. 在 Git Graph 中右键 `feature/notes`。
-3. 选择 Merge。
+2. 打开 Source Control 面板。
+3. 点击右上角更多菜单。
+4. 选择 `Branch`。
+5. 选择 `Merge Branch...`。
+6. 选择要合并的分支，例如 `feature/notes`。
 
 命令：
 
