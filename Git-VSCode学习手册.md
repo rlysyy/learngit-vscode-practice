@@ -129,6 +129,7 @@ git fetch
 | 切换分支 | 左下角分支名，选择目标分支 | `git switch 分支名` |
 | 合并分支 | Source Control 更多菜单 -> Branch -> Merge Branch... | `git merge 分支名` |
 | 删除已合并分支 | 命令面板搜索 `Git: Delete Branch` | `git branch -d 分支名` |
+| 解决合并冲突 | Merge Editor 中编辑结果 -> Complete Merge -> Source Control 点击继续 | `git add 文件名` + `git commit` |
 | 拉取远程更新 | Source Control 菜单 Pull | `git pull` |
 | 推送到远程 | Source Control 菜单 Push | `git push` |
 | 克隆仓库 | Command Palette: Git Clone | `git clone 仓库地址` |
@@ -402,6 +403,88 @@ VS Code：
 git switch master
 git merge feature/notes
 ```
+
+## 第 7 课：远程仓库
+
+## 第 6.5 课：解决合并冲突
+
+冲突的常见原因：
+
+- 两个分支修改了同一个文件。
+- 两个分支修改了同一行或相邻位置。
+- Git 无法自动判断应该保留哪一边。
+
+示例冲突：
+
+```text
+<<<<<<< HEAD
+Git is a distributed version control system other.
+=======
+Git is a distributed version control system for branch practice.
+>>>>>>> feature/conflict-demo
+```
+
+含义：
+
+- `HEAD` / Current Change：当前分支，例如 `master`。
+- Incoming Change：要合并进来的分支，例如 `feature/conflict-demo`。
+- `=======`：两边内容的分隔线。
+
+### 用 VS Code Merge Editor 操作
+
+VS Code 的三栏合并编辑器通常包含：
+
+- 左上：传入，也就是要合并进来的分支。
+- 右上：当前，也就是当前所在分支。
+- 下方：结果，也就是最终写入文件的内容。
+
+解决步骤：
+
+1. 在下方结果区域编辑最终内容。
+2. 确认右上角显示剩余 `0` 个冲突。
+3. 点击 `Complete Merge`。
+4. 回到 Source Control 面板。
+5. 如果文件已经在 `暂存的更改` 中，直接点击 `继续`。
+6. 如果文件还在普通更改中，先点击 `+` 暂存，再提交。
+
+示例最终结果：
+
+```text
+Git is a distributed version control system for branch practice and master changes.
+Git is free software distributed under the GPL.
+Git has a mutable index called stage.
+```
+
+### 对应命令
+
+开始合并：
+
+```powershell
+git merge feature/conflict-demo
+```
+
+解决文件内容后：
+
+```powershell
+git add readme.txt
+git commit
+```
+
+也可以指定提交信息：
+
+```powershell
+git commit -m "resolve readme merge conflict"
+```
+
+### 常见按钮含义
+
+| 按钮 | 含义 |
+| --- | --- |
+| Accept Current Change | 接受当前分支内容 |
+| Accept Incoming Change | 接受传入分支内容 |
+| Accept Combination | 同时保留两边内容 |
+| Complete Merge | 当前文件冲突解决完成 |
+| 继续 | 继续完成合并提交 |
 
 ## 第 7 课：远程仓库
 
