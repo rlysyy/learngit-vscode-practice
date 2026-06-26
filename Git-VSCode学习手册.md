@@ -292,6 +292,18 @@ git commit --amend -m "add git vscode handbook"
 
 ## 第 5 课：分支
 
+本课练习分支：
+
+```text
+feature/git-practice
+```
+
+分支的作用：
+
+- 在不影响主分支的情况下做实验。
+- 把一个功能或一次学习任务放在独立空间里完成。
+- 完成后再合并回主分支。
+
 ### 新建并切换分支
 
 VS Code：
