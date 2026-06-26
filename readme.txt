@@ -1,3 +1,3 @@
-Git is a distributed version control system other.
+Git is a distributed version control system for branch practice and master changes.
 Git is free software distributed under the GPL.
 Git has a mutable index called stage.
