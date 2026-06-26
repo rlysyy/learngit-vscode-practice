@@ -131,6 +131,7 @@ git fetch
 | 拉取远程更新 | Source Control 菜单 Pull | `git pull` |
 | 推送到远程 | Source Control 菜单 Push | `git push` |
 | 克隆仓库 | Command Palette: Git Clone | `git clone 仓库地址` |
+| 修改最近一次提交信息 | Source Control 更多菜单中的 Amend / 命令面板中的 Amend | `git commit --amend -m "新的提交说明"` |
 
 ## 第 1 课：恢复被删除的文件
 
@@ -251,6 +252,43 @@ git restore --staged 文件名
 ```powershell
 git restore 文件名
 ```
+
+## 第 4.5 课：修正最近一次提交信息
+
+如果刚提交完才发现提交信息写错了，可以修正最近一次提交。
+
+当前示例：
+
+```text
+add gti vscode handbook
+```
+
+更正为：
+
+```text
+add git vscode handbook
+```
+
+### 用 VS Code 操作
+
+1. 打开 Source Control 面板。
+2. 点击更多菜单。
+3. 找到 Commit 相关操作。
+4. 选择 Amend 或 Amend Last Commit。
+5. 输入新的提交信息。
+
+不同 VS Code 版本菜单文字可能略有不同。如果找不到，可以打开命令面板搜索 `amend`。
+
+### 对应命令
+
+```powershell
+git commit --amend -m "add git vscode handbook"
+```
+
+注意：
+
+- 只建议修改还没有推送到远程仓库的最近一次提交。
+- 如果已经推送给别人使用，改历史要更谨慎。
 
 ## 第 5 课：分支
 
