@@ -1,0 +1,497 @@
+# Git 与 VS Code 可视化操作学习手册
+
+> 适合：已经学过一点 Git，但很久没用；希望主要通过 VS Code 图形界面操作，同时记住对应命令。
+
+## 学习目标
+
+1. 看懂 VS Code Source Control 面板里的文件状态。
+2. 会用 VS Code 完成暂存、提交、撤销、查看差异、分支、合并、同步。
+3. 知道每个可视化操作背后的 Git 命令。
+4. 能用 GitLens、Git Graph、GitHub Pull Requests 辅助日常开发。
+
+## 推荐 VS Code 插件
+
+### 1. GitLens
+
+用途：
+
+- 查看某一行代码是谁、什么时候改的。
+- 查看文件历史、提交历史、分支历史。
+- 辅助理解项目演变。
+
+适合场景：
+
+- 想知道一行代码为什么存在。
+- 想查看某个文件过去的修改记录。
+- 想快速定位某次提交的影响。
+
+### 2. Git Graph
+
+用途：
+
+- 用图形方式查看提交历史。
+- 直观看到分支、合并、提交关系。
+- 可以从图上执行 checkout、merge、create branch 等操作。
+
+适合场景：
+
+- 学习分支时非常有帮助。
+- 项目历史比较复杂时，比纯命令行 `git log` 更直观。
+
+### 3. GitHub Pull Requests
+
+用途：
+
+- 在 VS Code 中查看和管理 GitHub Pull Request。
+- 处理 Issue、代码评审、PR 评论。
+
+适合场景：
+
+- 后续学习 GitHub 协作开发。
+- 想体验真实团队工作流。
+
+## VS Code 中常见 Git 状态
+
+| VS Code 标记 | 英文含义 | 中文意思 | 常见原因 |
+| --- | --- | --- | --- |
+| `U` | Untracked | 未跟踪 | 新建文件，还没有加入 Git |
+| `M` | Modified | 已修改 | 文件内容被改动 |
+| `D` | Deleted | 已删除 | 文件在上次提交中存在，现在被删除 |
+| `A` | Added | 已添加 | 新文件已经暂存，准备提交 |
+| `R` | Renamed | 已重命名 | 文件名变化 |
+| `C` | Conflict | 冲突 | 合并或拉取时同一处代码被不同人修改 |
+
+## 核心概念
+
+### 工作区
+
+你正在编辑的文件区域。
+
+查看命令：
+
+```powershell
+git status
+```
+
+### 暂存区
+
+准备进入下一次提交的变更集合。
+
+对应操作：
+
+- VS Code：点击文件旁边的 `+`
+- 命令：
+
+```powershell
+git add 文件名
+```
+
+### 本地仓库
+
+已经提交保存的历史记录。
+
+对应操作：
+
+- VS Code：输入提交信息后点击 `Commit`
+- 命令：
+
+```powershell
+git commit -m "提交说明"
+```
+
+### 远程仓库
+
+GitHub、Gitee、GitLab 等平台上的仓库。
+
+常见命令：
+
+```powershell
+git remote -v
+git push
+git pull
+git fetch
+```
+
+## 常用操作对照表
+
+| 目标 | VS Code 可视化操作 | 对应命令 |
+| --- | --- | --- |
+| 查看当前状态 | Source Control 面板 | `git status` |
+| 查看文件差异 | 点击变更文件 | `git diff 文件名` |
+| 暂存单个文件 | 点击文件右侧 `+` | `git add 文件名` |
+| 暂存全部文件 | 点击 Changes 旁边 `+` | `git add .` |
+| 取消暂存 | 点击 Staged Changes 中文件旁边 `-` | `git restore --staged 文件名` |
+| 提交 | 输入 Message，点击 Commit | `git commit -m "说明"` |
+| 撤销未暂存修改 | 文件右键 Discard Changes | `git restore 文件名` |
+| 恢复被删除文件 | 删除文件右键 Discard Changes | `git restore 文件名` |
+| 查看提交历史 | Git Graph 或 GitLens | `git log --oneline --graph --all` |
+| 新建分支 | 左下角分支名，Create new branch | `git switch -c 分支名` |
+| 切换分支 | 左下角分支名，选择目标分支 | `git switch 分支名` |
+| 合并分支 | Git Graph 右键分支 Merge | `git merge 分支名` |
+| 拉取远程更新 | Source Control 菜单 Pull | `git pull` |
+| 推送到远程 | Source Control 菜单 Push | `git push` |
+| 克隆仓库 | Command Palette: Git Clone | `git clone 仓库地址` |
+
+## 第 1 课：恢复被删除的文件
+
+当前你在 VS Code 里看到：
+
+```text
+LICENSE.txt   D
+readme.txt    D
+```
+
+含义：
+
+- `D` 表示 Deleted。
+- 这两个文件在上一次提交中存在。
+- 现在工作区里被删除了。
+- 删除操作还没有提交。
+
+### 用 VS Code 恢复
+
+1. 打开左侧 Source Control 面板。
+2. 鼠标移动到 `LICENSE.txt`。
+3. 点击右侧的撤销图标，或右键选择 `Discard Changes`。
+4. 对 `readme.txt` 做同样操作。
+
+### 对应命令
+
+```powershell
+git restore LICENSE.txt
+git restore readme.txt
+```
+
+一次恢复两个文件：
+
+```powershell
+git restore LICENSE.txt readme.txt
+```
+
+恢复后检查：
+
+```powershell
+git status
+```
+
+如果干净，会看到类似：
+
+```text
+nothing to commit, working tree clean
+```
+
+## 第 2 课：新建文件并提交
+
+### 用 VS Code 操作
+
+1. 新建文件，例如 `notes.md`。
+2. 写入几行内容。
+3. 打开 Source Control 面板。
+4. 看到 `notes.md` 标记为 `U`。
+5. 点击 `+` 暂存。
+6. 输入提交信息，例如 `add notes`。
+7. 点击 `Commit`。
+
+### 对应命令
+
+```powershell
+git status
+git add notes.md
+git commit -m "add notes"
+```
+
+## 第 3 课：修改文件并提交
+
+### 用 VS Code 操作
+
+1. 修改一个已有文件。
+2. Source Control 中看到 `M`。
+3. 点击文件查看修改差异。
+4. 点击 `+` 暂存。
+5. 输入提交信息。
+6. 点击 `Commit`。
+
+### 对应命令
+
+```powershell
+git diff 文件名
+git add 文件名
+git commit -m "update 文件名"
+```
+
+## 第 4 课：撤销修改
+
+### 情况 A：修改了文件，但还没有暂存
+
+VS Code：
+
+- 右键文件
+- 选择 `Discard Changes`
+
+命令：
+
+```powershell
+git restore 文件名
+```
+
+### 情况 B：已经暂存，但还没提交
+
+VS Code：
+
+- 在 Staged Changes 中点击文件旁边的 `-`
+
+命令：
+
+```powershell
+git restore --staged 文件名
+```
+
+如果还想继续丢弃工作区修改：
+
+```powershell
+git restore 文件名
+```
+
+## 第 5 课：分支
+
+### 新建并切换分支
+
+VS Code：
+
+- 点击左下角分支名
+- 选择 `Create new branch`
+- 输入分支名，例如 `feature/notes`
+
+命令：
+
+```powershell
+git switch -c feature/notes
+```
+
+### 查看分支
+
+命令：
+
+```powershell
+git branch
+```
+
+### 切换分支
+
+VS Code：
+
+- 点击左下角分支名
+- 选择目标分支
+
+命令：
+
+```powershell
+git switch master
+```
+
+或：
+
+```powershell
+git switch main
+```
+
+## 第 6 课：合并分支
+
+假设你在 `feature/notes` 完成开发，要合并回 `master`。
+
+VS Code / Git Graph：
+
+1. 切换到 `master`。
+2. 在 Git Graph 中右键 `feature/notes`。
+3. 选择 Merge。
+
+命令：
+
+```powershell
+git switch master
+git merge feature/notes
+```
+
+## 第 7 课：远程仓库
+
+### 查看远程仓库
+
+```powershell
+git remote -v
+```
+
+### 添加远程仓库
+
+```powershell
+git remote add origin 仓库地址
+```
+
+### 第一次推送
+
+```powershell
+git push -u origin master
+```
+
+如果你的主分支叫 `main`：
+
+```powershell
+git push -u origin main
+```
+
+### 后续推送
+
+VS Code：
+
+- Source Control 菜单
+- 选择 Push 或 Sync Changes
+
+命令：
+
+```powershell
+git push
+```
+
+### 拉取远程更新
+
+VS Code：
+
+- Source Control 菜单
+- 选择 Pull
+
+命令：
+
+```powershell
+git pull
+```
+
+## 第 8 课：常用命令速查
+
+```powershell
+# 查看状态
+git status
+
+# 查看简短状态
+git status --short --branch
+
+# 查看差异
+git diff
+
+# 暂存文件
+git add 文件名
+
+# 暂存全部
+git add .
+
+# 提交
+git commit -m "提交说明"
+
+# 查看提交历史
+git log --oneline --graph --all
+
+# 恢复未暂存修改
+git restore 文件名
+
+# 取消暂存
+git restore --staged 文件名
+
+# 新建并切换分支
+git switch -c 分支名
+
+# 切换分支
+git switch 分支名
+
+# 合并分支
+git merge 分支名
+
+# 查看远程仓库
+git remote -v
+
+# 推送
+git push
+
+# 拉取
+git pull
+
+# 只获取远程信息，不自动合并
+git fetch
+```
+
+## 1 天学习安排
+
+### 上午：恢复手感
+
+- 打开 VS Code Source Control。
+- 认识 `U`、`M`、`D`。
+- 练习恢复删除文件。
+- 练习新建文件、暂存、提交。
+
+### 下午：分支
+
+- 新建分支。
+- 修改文件并提交。
+- 切回主分支。
+- 合并分支。
+- 用 Git Graph 查看历史。
+
+### 晚上：远程仓库
+
+- 创建 GitHub 仓库。
+- 添加远程地址。
+- Push 到 GitHub。
+- 修改后再次 Push。
+- 尝试 Pull / Fetch。
+
+## 2 天学习安排
+
+### 第 1 天
+
+完成基础操作：
+
+- 状态查看
+- 暂存
+- 提交
+- 撤销
+- 分支
+- 合并
+- 推送
+
+### 第 2 天
+
+完成真实协作场景：
+
+- 模拟冲突并解决
+- 学习 stash
+- 学习 tag
+- 使用 GitLens 查看行历史
+- 使用 Git Graph 观察分支结构
+- 使用 GitHub Pull Requests 体验 PR 工作流
+
+## 提交信息建议
+
+好的提交信息应该说明“做了什么”。
+
+示例：
+
+```text
+add notes
+update readme
+fix typo in license
+add git learning checklist
+```
+
+不太推荐：
+
+```text
+修改
+update
+111
+test
+```
+
+## 学习建议
+
+1. 每做一次 VS Code 操作，就看一次对应命令。
+2. 每完成一个小目标，就提交一次。
+3. 多用 Git Graph 看历史，不要只盯着文件列表。
+4. 遇到不确定的操作，先运行 `git status`。
+5. 不要害怕分支，分支就是 Git 最值得掌握的能力。
