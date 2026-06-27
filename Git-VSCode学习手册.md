@@ -130,6 +130,10 @@ git fetch
 | 合并分支 | Source Control 更多菜单 -> Branch -> Merge Branch... | `git merge 分支名` |
 | 删除已合并分支 | 命令面板搜索 `Git: Delete Branch` | `git branch -d 分支名` |
 | 解决合并冲突 | Merge Editor 中编辑结果 -> Complete Merge -> Source Control 点击继续 | `git add 文件名` + `git commit` |
+| 临时保存修改 | Source Control 更多菜单 -> 存储 -> 储藏 | `git stash push -m "说明"` |
+| 恢复但保留储藏 | Source Control 更多菜单 -> 存储 -> 应用最新储藏 | `git stash apply` |
+| 恢复并删除储藏 | Source Control 更多菜单 -> 存储 -> 弹出最新储藏 | `git stash pop` |
+| 查看储藏列表 | Source Control 更多菜单 -> 存储 -> 查看储藏条目 | `git stash list` |
 | 拉取远程更新 | Source Control 菜单 Pull | `git pull` |
 | 推送到远程 | Source Control 菜单 Push | `git push` |
 | 克隆仓库 | Command Palette: Git Clone | `git clone 仓库地址` |
@@ -485,6 +489,134 @@ git commit -m "resolve readme merge conflict"
 | Accept Combination | 同时保留两边内容 |
 | Complete Merge | 当前文件冲突解决完成 |
 | 继续 | 继续完成合并提交 |
+
+## 第 7 课：远程仓库
+
+## 第 6.6 课：stash 临时保存修改
+
+`stash` 适合保存“还不想提交，但又需要暂时收起来”的修改。
+
+典型场景：
+
+- 正在改文件，但突然需要切换分支。
+- 当前修改还没完成，不适合提交。
+- 想先拉取远程更新，又担心本地修改影响操作。
+
+### 制造练习修改
+
+在 `readme.txt` 末尾新增：
+
+```text
+This is a temporary stash practice line.
+```
+
+此时状态类似：
+
+```text
+ M readme.txt
+```
+
+### 储藏修改
+
+VS Code：
+
+1. 打开 Source Control 面板。
+2. 点击右上角更多菜单。
+3. 选择 `存储`。
+4. 选择 `储藏`。
+5. 如果要求输入说明，写清楚用途，例如 `stash readme temporary line`。
+
+对应命令：
+
+```powershell
+git stash push -m "stash readme temporary line"
+```
+
+执行后：
+
+- 工作区变干净。
+- `readme.txt` 的临时行消失。
+- 修改被保存到 stash 列表。
+
+### 查看 stash 列表
+
+VS Code：
+
+1. Source Control 更多菜单。
+2. 选择 `存储`。
+3. 选择 `查看储藏条目`。
+
+命令：
+
+```powershell
+git stash list
+```
+
+示例：
+
+```text
+stash@{0}: On master: stash readme temporary line
+```
+
+### 应用最新储藏
+
+VS Code：
+
+1. Source Control 更多菜单。
+2. 选择 `存储`。
+3. 选择 `应用最新储藏`。
+
+命令：
+
+```powershell
+git stash apply
+```
+
+效果：
+
+- 修改恢复到工作区。
+- stash 记录仍然保留。
+
+### 弹出最新储藏
+
+VS Code：
+
+1. Source Control 更多菜单。
+2. 选择 `存储`。
+3. 选择 `弹出最新储藏`。
+
+命令：
+
+```powershell
+git stash pop
+```
+
+效果：
+
+- 修改恢复到工作区。
+- stash 记录被删除。
+
+### apply 和 pop 的区别
+
+```text
+apply = 恢复修改，但保留 stash 记录
+pop   = 恢复修改，并删除 stash 记录
+```
+
+### 丢弃恢复出来的修改
+
+如果恢复后发现不需要这次修改：
+
+VS Code：
+
+- 右键文件
+- 选择 `放弃更改`
+
+命令：
+
+```powershell
+git restore readme.txt
+```
 
 ## 第 7 课：远程仓库
 
