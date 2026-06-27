@@ -134,6 +134,9 @@ git fetch
 | 恢复但保留储藏 | Source Control 更多菜单 -> 存储 -> 应用最新储藏 | `git stash apply` |
 | 恢复并删除储藏 | Source Control 更多菜单 -> 存储 -> 弹出最新储藏 | `git stash pop` |
 | 查看储藏列表 | Source Control 更多菜单 -> 存储 -> 查看储藏条目 | `git stash list` |
+| 创建标签 | Source Control 更多菜单 -> 标记/Tags -> Create Tag | `git tag -a 标签名 -m "说明"` |
+| 查看标签 | Source Control 更多菜单 -> 标记/Tags 或命令面板 | `git tag --list -n` |
+| 删除本地标签 | Source Control 更多菜单 -> 标记/Tags -> Delete Tag | `git tag -d 标签名` |
 | 拉取远程更新 | Source Control 菜单 Pull | `git pull` |
 | 推送到远程 | Source Control 菜单 Push | `git push` |
 | 克隆仓库 | Command Palette: Git Clone | `git clone 仓库地址` |
@@ -408,8 +411,6 @@ git switch master
 git merge feature/notes
 ```
 
-## 第 7 课：远程仓库
-
 ## 第 6.5 课：解决合并冲突
 
 冲突的常见原因：
@@ -489,8 +490,6 @@ git commit -m "resolve readme merge conflict"
 | Accept Combination | 同时保留两边内容 |
 | Complete Merge | 当前文件冲突解决完成 |
 | 继续 | 继续完成合并提交 |
-
-## 第 7 课：远程仓库
 
 ## 第 6.6 课：stash 临时保存修改
 
@@ -616,6 +615,109 @@ VS Code：
 
 ```powershell
 git restore readme.txt
+```
+
+## 第 6.7 课：tag 标签
+
+`tag` 用来给某个提交打固定标记，常用于版本号或学习阶段记录。
+
+常见例子：
+
+```text
+v1.0
+v1-git-basics
+before-refactor
+```
+
+### 创建标签
+
+示例标签：
+
+```text
+v1-git-basics
+```
+
+VS Code：
+
+1. 打开 Source Control 面板。
+2. 点击右上角更多菜单。
+3. 选择 `标记` 或 `Tags`。
+4. 选择 `Create Tag`。
+5. 输入标签名，例如 `v1-git-basics`。
+6. 如果要求输入说明，可以写 `complete git basics practice`。
+
+命令：
+
+```powershell
+git tag -a v1-git-basics -m "complete git basics practice"
+```
+
+轻量标签命令：
+
+```powershell
+git tag v1-git-basics
+```
+
+建议：
+
+- 学习或正式版本发布时，用带说明的标签。
+- 临时标记可以用轻量标签。
+
+### 查看标签
+
+VS Code：
+
+1. Source Control 更多菜单。
+2. 选择 `标记` 或 `Tags`。
+3. 查看已有标签相关操作。
+
+命令：
+
+```powershell
+git tag --list -n
+```
+
+查看提交历史中的标签：
+
+```powershell
+git log --oneline --decorate
+```
+
+示例：
+
+```text
+c3c78c8 (HEAD -> master, tag: v1-git-basics) document stash practice
+```
+
+### 删除本地标签
+
+VS Code：
+
+1. Source Control 更多菜单。
+2. 选择 `标记` 或 `Tags`。
+3. 选择 `Delete Tag`。
+4. 选择要删除的标签。
+
+命令：
+
+```powershell
+git tag -d v1-git-basics
+```
+
+### 推送标签到远程
+
+普通 `git push` 不一定会推送标签。推送标签通常需要单独执行。
+
+推送指定标签：
+
+```powershell
+git push origin v1-git-basics
+```
+
+推送所有标签：
+
+```powershell
+git push origin --tags
 ```
 
 ## 第 7 课：远程仓库
